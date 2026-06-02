@@ -1,0 +1,17 @@
+services:
+  palmwatch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /project/data
+    volumes:
+      - .:/project
+      - ${DATA_DIR}:/project/data
+    shm_size: "16gb"
+    # At least one of stdin_open or tty is required to make devcontainer work
+    stdin_open: true
+    tty: true
